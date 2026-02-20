@@ -25,6 +25,12 @@ def start_keyboard() -> InlineKeyboardMarkup:
                 text=_("⚙️ Custom"),
                 callback_data="game:" + GameMode.CUSTOM,
             ),
+        ],
+        [
+            InlineKeyboardButton(
+                text=_("📊 Statistics"),
+                callback_data="statistics:overall",
+            ),
         ]
         ]
     )

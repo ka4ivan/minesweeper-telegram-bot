@@ -10,6 +10,7 @@ from bot.dependencies import redis
 from bot.middlewares.i18n import I18nMiddleware
 from bot.handlers.start import router as start_router
 from bot.handlers.game import router as game_router
+from bot.handlers.statistics import router as statistics_router
 from bot.handlers.custom import router as custom_router
 from bot.models.db.game import Base as GameModel
 from bot.models.db.user import Base as UserModel
@@ -34,6 +35,7 @@ async def main():
 
     dp.include_router(start_router)
     dp.include_router(custom_router)
+    dp.include_router(statistics_router)
     dp.include_router(game_router)
 
     async with engine.begin() as conn:

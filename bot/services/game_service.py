@@ -72,6 +72,16 @@ class GameService:
         await self.repo.save_game(game)
         return game
 
+    async def get_statistics(self, user_id: int, mode: str | None = None):
+        stats = await self.postgres_repo.get_statistics(user_id, mode)
+
+        total = stats["total"]
+        wins = stats["wins"]
+
+        stats["win_rate"] = round((wins / total) * 100, 1) if total else 0
+
+        return stats
+
     async def _reveal(self, game: GameState, x: int, y: int) -> RevealResult:
         if game.cells[x][y] == CellState.FLAG:
             return RevealResult(game, False)
@@ -98,14 +108,14 @@ class GameService:
                         game.cells[i][j] = CellState.MISTAKE
 
             await self.repo.save_game(game)
-            # await self.postgres_repo.save_game_result(game)
+            await self.postgres_repo.save_game_result(game)
             return RevealResult(game, True)
 
         self._flood_fill(game, x, y)
 
         if self._check_win(game):
             game.status = GameStatus.WON
-            # await self.postgres_repo.save_game_result(game)
+            await self.postgres_repo.save_game_result(game)
 
         await self.repo.save_game(game)
 
